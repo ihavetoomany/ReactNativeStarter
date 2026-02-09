@@ -45,7 +45,7 @@ export default function MerchantsScreen() {
             onPress={() => console.log('Add Merchant')}
             activeOpacity={0.7}
           >
-            <View style={styles.iconCircle}>
+            <View style={styles.headerIconCircle}>
               <MaterialCommunityIcons
                 name="plus"
                 size={24}
@@ -145,7 +145,7 @@ const styles = StyleSheet.create({
     borderRadius: 28,
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: 12,
+    marginRight: 16,
   },
   titleContainer: {
     flex: 1,
@@ -168,6 +168,8 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     marginTop: 0,
     textAlign: 'left',
+    fontSize: 20,
+    lineHeight: 24,
   },
   headerIconWrapper: {
     paddingRight: 16,
@@ -180,7 +182,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  iconCircle: {
+  headerIconCircle: {
     width: 40,
     height: 40,
     borderRadius: 20,

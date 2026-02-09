@@ -45,7 +45,7 @@ export default function ServicesScreen() {
             onPress={() => console.log('Add Service')}
             activeOpacity={0.7}
           >
-            <View style={styles.iconCircle}>
+            <View style={styles.headerIconCircle}>
               <MaterialCommunityIcons
                 name="plus"
                 size={24}
@@ -64,6 +64,17 @@ export default function ServicesScreen() {
           {services.map((service) => (
             <Card key={service.id} style={styles.serviceCard} mode="outlined">
               <Card.Content style={styles.serviceContent}>
+                {/* Diamond icon for House Renovation card */}
+                {service.id === '3' && (
+                  <View style={styles.diamondIconContainer}>
+                    <MaterialCommunityIcons
+                      name="diamond-stone"
+                      size={24}
+                      color="#FF9500"
+                    />
+                  </View>
+                )}
+                
                 {/* Row 1: Icon and Title */}
                 <View style={styles.row1}>
                   <View
@@ -145,7 +156,7 @@ const styles = StyleSheet.create({
     borderRadius: 28,
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: 12,
+    marginRight: 16,
   },
   titleContainer: {
     flex: 1,
@@ -168,6 +179,8 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     marginTop: 0,
     textAlign: 'left',
+    fontSize: 20,
+    lineHeight: 24,
   },
   headerIconWrapper: {
     paddingRight: 16,
@@ -180,12 +193,18 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  iconCircle: {
+  headerIconCircle: {
     width: 40,
     height: 40,
     borderRadius: 20,
     backgroundColor: 'rgba(0, 0, 0, 0.1)',
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  diamondIconContainer: {
+    position: 'absolute',
+    top: 12,
+    right: 12,
+    zIndex: 10,
   },
 });
